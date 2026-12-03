@@ -24,7 +24,7 @@ export default function Footer() {
             </Link>
           </li>
           <li>
-            <Link href="/terms" className="text-paper no-underline hover:text-brass">
+            <Link href="/terms-of-service" className="text-paper no-underline hover:text-brass">
               Terms of Service
             </Link>
           </li>
