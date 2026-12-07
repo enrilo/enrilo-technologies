@@ -16,9 +16,9 @@ export const CONSENT_CHANGE_EVENT = "tc-cookie-consent-change";
 /**
  * Cookie consent banner.
  *
- * Nothing that tracks visitors loads until they accept: GtmLoader reads the
+ * Nothing that tracks visitors loads until they accept: GaLoader reads the
  * saved choice on load and listens for CONSENT_CHANGE_EVENT, so accepting
- * mid-session loads Google Tag Manager straight away. The choice is saved in
+ * mid-session loads Google Analytics straight away. The choice is saved in
  * localStorage, so the banner only appears once.
  */
 function updateConsent(granted) {

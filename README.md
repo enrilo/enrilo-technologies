@@ -8,7 +8,7 @@ parent company behind AcadTracker. Plain JavaScript — no TypeScript.
 ```bash
 npm install
 cp .env.local.example .env.local
-# then edit .env.local with your real GA4 Measurement ID
+# then edit .env.local with your real GA4 Measurement ID (G-XXXXXXXXXX)
 npm run dev
 ```
 
@@ -26,12 +26,11 @@ npm run dev
   social channel linked is LinkedIn (company page, product showcase page,
   and founder profiles) — there is no Twitter/X presence, so no Twitter
   card metadata is emitted
-- **Google Tag Manager:** `components/GtmLoader.jsx` loads GTM (via
-  `@next/third-parties`) from `NEXT_PUBLIC_GTM_ID`, only in production
-  builds and only after the visitor accepts the `CookieConsent` banner. GA4
-  is configured inside the GTM container, not in code. Custom events go
-  through `trackEvent()` in `lib/analytics.js` — never push to
-  `window.dataLayer` directly
+- **Google Analytics (GA4):** `components/GaLoader.jsx` loads gtag.js (via
+  `@next/third-parties`) from `NEXT_PUBLIC_GA_ID`, only in production
+  builds and only after the visitor accepts the `CookieConsent` banner.
+  Custom events go through `trackEvent()` in `lib/analytics.js` — never
+  call `window.gtag` directly
 - **`sitemap.xml` and `robots.txt`:** generated dynamically from the
   hardcoded `siteUrl` in `app/sitemap.js` and `app/robots.js`
 - **Design:** a "drafting studio" visual identity (ink navy + brass on cool

@@ -89,10 +89,10 @@ export default function PrivacyPage() {
         Cookies and analytics
       </h2>
       <p className="text-[1.08rem] text-ink2">
-        We use Google Analytics, loaded through Google Tag Manager, to
+        We use Google Analytics to
         understand how visitors use this site. When you first visit, a consent
         banner asks whether you accept analytics cookies. Until you accept,
-        neither Google Tag Manager nor Google Analytics is loaded, so no
+        Google Analytics is not loaded, so no
         analytics cookies are set and no usage data is sent. If you accept,
         Google Analytics sets cookies and collects usage data; if you decline,
         nothing is loaded. You can change your choice

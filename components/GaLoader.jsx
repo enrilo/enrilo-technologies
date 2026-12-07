@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { GoogleTagManager } from "@next/third-parties/google";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import { CONSENT_CHANGE_EVENT, CONSENT_STORAGE_KEY } from "@/components/CookieConsent";
 
-// Inlined at build time from NEXT_PUBLIC_GTM_ID (see .env.local.example).
-const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID;
-const ENABLED = process.env.NODE_ENV === "production" && Boolean(GTM_ID);
+// Inlined at build time from NEXT_PUBLIC_GA_ID (see .env.local.example).
+const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
+const ENABLED = process.env.NODE_ENV === "production" && Boolean(GA_ID);
 
 function hasConsent() {
   try {
@@ -17,11 +17,10 @@ function hasConsent() {
 }
 
 /**
- * Loads Google Tag Manager only in production builds and only after the
- * visitor accepts cookies, including when they accept mid-session.
- * GA4 itself is configured inside the GTM container, never in code.
+ * Loads Google Analytics (GA4, gtag.js) only in production builds and only
+ * after the visitor accepts cookies, including when they accept mid-session.
  */
-export default function GtmLoader() {
+export default function GaLoader() {
   const [granted, setGranted] = useState(false);
 
   useEffect(() => {
@@ -32,8 +31,8 @@ export default function GtmLoader() {
     const onChange = (e) => {
       if (e.detail?.granted) {
         setGranted(true);
-      } else if (window.google_tag_manager) {
-        // A loaded GTM can't be unloaded; reload so withdrawn consent takes effect now.
+      } else if (typeof window.gtag === "function") {
+        // A loaded gtag.js can't be unloaded; reload so withdrawn consent takes effect now.
         window.location.reload();
       }
     };
@@ -42,5 +41,5 @@ export default function GtmLoader() {
   }, []);
 
   if (!ENABLED || !granted) return null;
-  return <GoogleTagManager gtmId={GTM_ID} />;
+  return <GoogleAnalytics gaId={GA_ID} />;
 }

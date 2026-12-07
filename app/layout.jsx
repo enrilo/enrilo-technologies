@@ -1,6 +1,6 @@
 import "./globals.css";
 import CookieConsent from "@/components/CookieConsent";
-import GtmLoader from "@/components/GtmLoader";
+import GaLoader from "@/components/GaLoader";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
@@ -178,7 +178,7 @@ export default function RootLayout({ children }) {
         {children}
         <Footer />
         <CookieConsent />
-        <GtmLoader />
+        <GaLoader />
       </body>
     </html>
   );
