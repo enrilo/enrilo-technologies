@@ -4,6 +4,7 @@ import ContactForm from "@/components/ContactForm";
 import BookWalkthroughButton from "@/components/BookWalkthroughButton";
 import TrackedLink from "@/components/TrackedLink";
 import acadtrackerLogo from "./assets/images/acadtracker/with-tagline/acadtrack-with-tagline-1920x1080.png";
+import edmissionLogo from "./assets/images/clients/edmission-consulting-logo.png";
 
 export const metadata = {
   title: "Enrilo Technologies | Software products and custom web & mobile app development",
@@ -410,6 +411,23 @@ export default function Home() {
                 <div className="mt-8 flex flex-wrap gap-3.5">
                   <BookWalkthroughButton className="inline-flex items-center gap-2 rounded-full bg-ink2 text-white px-6 py-3.5 text-[1.09rem] font-semibold no-underline shadow-lg shadow-ink/20 transition-colors hover:bg-ink" />
                 </div>
+                </div>
+
+                <div className="border-t border-ink/10 bg-paper2 px-6 py-5 sm:px-10">
+                  <a href="https://www.edmissionconsulting.com/" target="_blank" rel="noopener noreferrer" aria-label="EdMission Consulting (opens in a new tab)" className="group flex flex-col items-start gap-3 no-underline sm:flex-row sm:items-center sm:gap-6">
+                    <span className="text-[0.95rem] font-semibold uppercase tracking-wider text-slatesoft">
+                      Used by
+                    </span>
+                    <Image src={edmissionLogo} alt="EdMission Consulting logo" sizes="160px" className="h-auto w-[160px] shrink-0" />
+                    <span>
+                      <span className="block font-serif font-semibold text-[1.08rem] text-ink">
+                        EdMission Consulting
+                      </span>
+                      <span className="block text-[0.98rem] text-brassdark underline underline-offset-2 group-hover:text-ink">
+                        edmissionconsulting.com
+                      </span>
+                    </span>
+                  </a>
                 </div>
             </div>
           </div>
