@@ -33,6 +33,12 @@ npm run dev
   call `window.gtag` directly
 - **`sitemap.xml` and `robots.txt`:** generated dynamically from the
   hardcoded `siteUrl` in `app/sitemap.js` and `app/robots.js`
+- **MTA-STS:** the email security policy lives in
+  `public/.well-known/mta-sts.txt` and is served at
+  `https://mta-sts.enrilotechnologies.com/.well-known/mta-sts.txt`.
+  `next.config.js` serves it as `text/plain` and redirects every other path
+  on the `mta-sts.` subdomain to the main site. When you change the policy,
+  also update the `id=` in the `_mta-sts` DNS TXT record
 - **Design:** a "drafting studio" visual identity (ink navy + brass on cool
   paper, IBM Plex Serif/Sans, ruled hairlines and a hero schematic) rather
   than a generic SaaS template
