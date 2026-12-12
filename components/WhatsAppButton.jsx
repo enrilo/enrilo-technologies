@@ -5,14 +5,16 @@ import { trackEvent } from "@/lib/analytics";
 
 /**
  * Floating WhatsApp button, fixed to the bottom-right corner of every page.
- * Clicking it opens a small popup with an editable, pre-filled message; the
- * Send button then opens a WhatsApp chat with the business number set in
+ *
+ * Clicking it opens a small popup in two steps:
+ *   1. the visitor enters their name;
+ *   2. they edit a pre-filled message that includes their name.
+ * The Send button then opens a WhatsApp chat with the business number set in
  * NEXT_PUBLIC_WHATSAPP_NUMBER (digits only, with country code, e.g.
- * 919876543210), carrying the visitor's message. Renders nothing if the
- * number is not set.
+ * 919876543210), carrying their message. Renders nothing if the number is not set.
  */
 const number = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "").replace(/\D/g, "");
-const DEFAULT_MESSAGE = "Hi Enrilo Technologies, I'd like to know more.";
+const defaultMessage = (name) => `Hi Enrilo Technologies, I'm ${name}. I'd like to know more.`;
 
 function WhatsAppIcon({ className }) {
   return (
@@ -24,16 +26,23 @@ function WhatsAppIcon({ className }) {
 
 export default function WhatsAppButton() {
   const [open, setOpen] = useState(false);
-  const [message, setMessage] = useState(DEFAULT_MESSAGE);
-  const textareaRef = useRef(null);
+  const [step, setStep] = useState("name"); // "name" | "message"
+  const [name, setName] = useState("");
+  const [message, setMessage] = useState("");
+  const nameRef = useRef(null);
+  const messageRef = useRef(null);
   const toggleRef = useRef(null);
 
-  // Focus the message when the popup opens; close it on Escape.
+  // Focus the current step's field; close the popup on Escape.
   useEffect(() => {
     if (!open) return;
-    const textarea = textareaRef.current;
-    textarea?.focus();
-    textarea?.setSelectionRange(textarea.value.length, textarea.value.length);
+    if (step === "name") {
+      nameRef.current?.focus();
+    } else {
+      const el = messageRef.current;
+      el?.focus();
+      el?.setSelectionRange(el.value.length, el.value.length);
+    }
 
     const onKey = (e) => {
       if (e.key === "Escape") {
@@ -43,22 +52,30 @@ export default function WhatsAppButton() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
+  }, [open, step]);
 
   if (!number) return null;
 
-  const trimmed = message.trim();
+  const trimmedName = name.trim();
+  const trimmedMessage = message.trim();
 
   function toggle() {
     if (!open) trackEvent("whatsapp_open");
     setOpen((v) => !v);
   }
 
+  function continueWithName(e) {
+    e.preventDefault();
+    if (!trimmedName) return;
+    setMessage(defaultMessage(trimmedName));
+    setStep("message");
+  }
+
   function send(e) {
     e.preventDefault();
-    if (!trimmed) return;
+    if (!trimmedMessage) return;
     trackEvent("whatsapp_click");
-    const href = `https://wa.me/${number}?text=${encodeURIComponent(trimmed)}`;
+    const href = `https://wa.me/${number}?text=${encodeURIComponent(trimmedMessage)}`;
     window.open(href, "_blank", "noopener,noreferrer");
     setOpen(false);
   }
@@ -66,12 +83,11 @@ export default function WhatsAppButton() {
   return (
     <div className="fixed bottom-4 right-4 z-40 flex flex-col items-end gap-3 sm:bottom-6 sm:right-6">
       {open && (
-        <form
+        <div
           id="whatsapp-popup"
           role="dialog"
           aria-label="Send us a WhatsApp message"
-          onSubmit={send}
-          className="w-[calc(100vw-2rem)] max-w-sm overflow-hidden rounded-2xl bg-paper shadow-2xl shadow-ink/30"
+          className="w-[calc(100vw-2rem)] max-w-sm overflow-hidden rounded-2xl bg-paper shadow-ink/30 shadow-2xl"
         >
           <div className="flex items-center justify-between gap-3 bg-[#075E54] px-4 py-3 text-white">
             <div className="flex items-center gap-2">
@@ -90,29 +106,62 @@ export default function WhatsAppButton() {
             </button>
           </div>
 
-          <div className="flex flex-col gap-3 p-4">
-            <label htmlFor="whatsapp-message" className="text-sm text-slate">
-              Edit your message, then press Send to continue in WhatsApp.
-            </label>
-            <textarea
-              id="whatsapp-message"
-              ref={textareaRef}
-              rows={4}
-              maxLength={1000}
-              value={message}
-              onChange={(e) => setMessage(e.target.value)}
-              className="w-full resize-none rounded-xl border border-paper2 bg-white px-3 py-2 text-ink outline-none focus:border-[#25D366] focus:ring-2 focus:ring-[#25D366]/30"
-            />
-            <button
-              type="submit"
-              disabled={!trimmed}
-              className="flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-4 py-2.5 font-medium text-white transition-colors hover:bg-[#1ebe5b] disabled:cursor-not-allowed disabled:opacity-50"
-            >
-              <WhatsAppIcon className="h-5 w-5" />
-              Send on WhatsApp
-            </button>
-          </div>
-        </form>
+          {step === "name" ? (
+            <form onSubmit={continueWithName} className="flex flex-col gap-3 p-4">
+              <label htmlFor="whatsapp-name" className="text-sm text-slate">
+                Before we start, what&apos;s your name?
+              </label>
+              <input
+                id="whatsapp-name"
+                ref={nameRef}
+                type="text"
+                autoComplete="name"
+                maxLength={80}
+                placeholder="Your name"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                className="w-full rounded-xl border border-paper2 text-ink bg-white px-3 py-2 outline-none focus:border-[#25D366] focus:ring-2 focus:ring-[#25D366]/30"
+              />
+              <button
+                type="submit"
+                disabled={!trimmedName}
+                className="rounded-full bg-[#25D366] px-4 py-2.5 font-medium text-white transition-colors hover:bg-[#1ebe5b] disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                Continue
+              </button>
+            </form>
+          ) : (
+            <form onSubmit={send} className="flex flex-col gap-3 p-4">
+              <label htmlFor="whatsapp-message" className="text-sm text-slate">
+                Edit your message, then press Send to continue in WhatsApp.
+              </label>
+              <textarea
+                id="whatsapp-message"
+                ref={messageRef}
+                rows={4}
+                maxLength={1000}
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                className="w-full resize-none rounded-xl border border-paper2 text-ink bg-white px-3 py-2 outline-none focus:border-[#25D366] focus:ring-2 focus:ring-[#25D366]/30"
+              />
+              <button
+                type="submit"
+                disabled={!trimmedMessage}
+                className="flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-4 py-2.5 font-medium text-white transition-colors hover:bg-[#1ebe5b] disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                <WhatsAppIcon className="h-5 w-5" />
+                Send on WhatsApp
+              </button>
+              <button
+                type="button"
+                onClick={() => setStep("name")}
+                className="self-center bg-transparent p-0 text-sm text-slate underline underline-offset-2"
+              >
+                Not {trimmedName}? Change name
+              </button>
+            </form>
+          )}
+        </div>
       )}
 
       <button
@@ -123,7 +172,7 @@ export default function WhatsAppButton() {
         aria-expanded={open}
         aria-controls="whatsapp-popup"
         title="Chat with us on WhatsApp"
-        className="flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg shadow-ink/30 transition-transform hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#25D366]"
+        className="flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-transform hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#25D366]"
       >
         <WhatsAppIcon className="h-8 w-8" />
       </button>
