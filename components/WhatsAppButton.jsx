@@ -98,7 +98,7 @@ export default function WhatsAppButton() {
               type="button"
               onClick={() => setOpen(false)}
               aria-label="Close"
-              className="rounded-full p-1 leading-none text-white/80 transition-colors hover:bg-white/10 hover:text-white"
+              className="cursor-pointer rounded-full p-1 leading-none text-white/80 transition-colors hover:bg-white/10 hover:text-white"
             >
               <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5 fill-none stroke-current" strokeWidth="2" strokeLinecap="round">
                 <path d="M6 6l12 12M18 6L6 18" />
@@ -125,7 +125,7 @@ export default function WhatsAppButton() {
               <button
                 type="submit"
                 disabled={!trimmedName}
-                className="rounded-full bg-[#25D366] px-4 py-2.5 font-medium text-white transition-colors hover:bg-[#1ebe5b] disabled:cursor-not-allowed disabled:opacity-50"
+                className="cursor-pointer rounded-full bg-[#25D366] px-4 py-2.5 font-medium text-white transition-colors hover:bg-[#1ebe5b] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 Continue
               </button>
@@ -147,7 +147,7 @@ export default function WhatsAppButton() {
               <button
                 type="submit"
                 disabled={!trimmedMessage}
-                className="flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-4 py-2.5 font-medium text-white transition-colors hover:bg-[#1ebe5b] disabled:cursor-not-allowed disabled:opacity-50"
+                className="cursor-pointer flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-4 py-2.5 font-medium text-white transition-colors hover:bg-[#1ebe5b] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <WhatsAppIcon className="h-5 w-5" />
                 Send on WhatsApp
@@ -155,7 +155,7 @@ export default function WhatsAppButton() {
               <button
                 type="button"
                 onClick={() => setStep("name")}
-                className="self-center bg-transparent p-0 text-sm text-slate underline underline-offset-2"
+                className="cursor-pointer self-center bg-transparent p-0 text-sm text-slate underline underline-offset-2"
               >
                 Not {trimmedName}? Change name
               </button>
@@ -172,7 +172,7 @@ export default function WhatsAppButton() {
         aria-expanded={open}
         aria-controls="whatsapp-popup"
         title="Chat with us on WhatsApp"
-        className="flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-transform hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#25D366]"
+        className="cursor-pointer flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-transform hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#25D366]"
       >
         <WhatsAppIcon className="h-8 w-8" />
       </button>
