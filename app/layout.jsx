@@ -3,6 +3,7 @@ import CookieConsent from "@/components/CookieConsent";
 import GaLoader from "@/components/GaLoader";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import WhatsAppButton from "@/components/WhatsAppButton";
 
 const siteUrl = "https://www.enrilotechnologies.com";
 
@@ -177,6 +178,7 @@ export default function RootLayout({ children }) {
         <Header />
         {children}
         <Footer />
+        <WhatsAppButton />
         <CookieConsent />
         <GaLoader />
       </body>
