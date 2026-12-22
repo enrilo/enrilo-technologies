@@ -1,10 +1,14 @@
 import Eyebrow from "@/components/Eyebrow";
 import { pageMetadata } from "@/lib/site";
+import JsonLd from "@/components/JsonLd";
+import { pageGraph } from "@/lib/structuredData";
 
 export const metadata = pageMetadata("/how-we-work");
 
 export default function HowWeWorkPage() {
   return (
+    <>
+      <JsonLd data={pageGraph("/how-we-work")} />
     <section className="bg-paper" id="process">
       <div className="mx-auto max-w-shell px-5 py-20 sm:px-8 sm:py-24">
         <div className="mb-14 flex flex-col gap-4">
@@ -55,5 +59,6 @@ export default function HowWeWorkPage() {
         </div>
       </div>
     </section>
+    </>
   );
 }

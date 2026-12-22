@@ -3,12 +3,21 @@ import BookWalkthroughButton from "@/components/BookWalkthroughButton";
 import acadtrackerLogo from "../assets/images/acadtracker/with-tagline/acadtrack-with-tagline-1920x1080.png";
 import edmissionLogo from "../assets/images/clients/edmission-consulting-logo.png";
 import Eyebrow from "@/components/Eyebrow";
-import { pageMetadata } from "@/lib/site";
+import { ACADTRACKER, pageMetadata } from "@/lib/site";
+import JsonLd from "@/components/JsonLd";
+import { ORG_ID, pageGraph } from "@/lib/structuredData";
 
 export const metadata = pageMetadata("/product");
 
 export default function ProductPage() {
   return (
+    <>
+      <JsonLd data={pageGraph("/product", {
+          extra: {
+            about: { "@type": "Organization", "@id": ACADTRACKER.id, name: ACADTRACKER.name, url: ACADTRACKER.url },
+            mentions: { "@id": ORG_ID },
+          },
+        })} />
     <section className="bg-paper2" id="product">
       <div className="mx-auto max-w-shell px-5 py-20 sm:px-8 sm:py-24">
         <div className="mb-14 flex flex-col gap-4">
@@ -105,5 +114,6 @@ export default function ProductPage() {
         </div>
       </div>
     </section>
+    </>
   );
 }

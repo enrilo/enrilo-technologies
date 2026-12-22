@@ -1,7 +1,9 @@
 import Image from "next/image";
 import TrackedLink from "@/components/TrackedLink";
-import { pageMetadata } from "@/lib/site";
+import { absoluteUrl, pageMetadata } from "@/lib/site";
 import aunshPhoto from "../assets/images/team/aunsh-patel.jpg";
+import JsonLd from "@/components/JsonLd";
+import { ORG_ID, pageGraph, personId } from "@/lib/structuredData";
 
 export const metadata = pageMetadata("/about-us");
 
@@ -91,6 +93,15 @@ const textClass = "max-w-[62ch] text-[1.18rem] text-ink2";
 export default function AboutUsPage() {
   return (
     <>
+      <JsonLd data={pageGraph("/about-us", {
+          type: "AboutPage",
+          extra: { mainEntity: { "@id": ORG_ID } },
+          nodes: TEAM.filter((p) => p.photo).map((p) => ({
+            "@type": "Person",
+            "@id": personId(p.name),
+            image: absoluteUrl(p.photo.src),
+          })),
+        })} />
       {/* INTRO */}
       <section className="bg-paper">
         <div className="mx-auto max-w-shell px-5 py-20 sm:px-8 sm:py-24">

@@ -5,6 +5,8 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import { SITE } from "@/lib/site";
+import JsonLd from "@/components/JsonLd";
+import { siteGraph } from "@/lib/structuredData";
 
 const siteUrl = SITE.url;
 
@@ -68,107 +70,12 @@ export const metadata = {
   manifest: "/site.webmanifest",
 };
 
-const organizationJsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": `${siteUrl}/#organization`,
-      name: "Enrilo Technologies",
-      url: siteUrl,
-      logo: `${siteUrl}/icon-512.png`,
-      email: "contactus@enrilotechnologies.com",
-      sameAs: [
-        "https://www.linkedin.com/company/enrilo-technologies",
-      ],
-      foundingDate: "2026",
-      founder: [
-        {
-          "@type": "Person",
-          name: "Aunsh Patel",
-          jobTitle: "Co-Founder & CEO",
-          sameAs: ["https://www.linkedin.com/in/aunsh-patel/"],
-        },
-        {
-          "@type": "Person",
-          name: "Shoaib Shaikh",
-          jobTitle: "Co-Founder & CTO",
-          sameAs: ["https://www.linkedin.com/in/shoaib98/"],
-        },
-      ],
-      description: "Enrilo Technologies is a software company building its own products and custom web and mobile applications.",
-      areaServed: [
-        { "@type": "Country", name: "India" },
-        { "@type": "Place", name: "Worldwide" },
-      ],
-      address: {
-        "@type": "PostalAddress",
-        addressCountry: "IN",
-      },
-      contactPoint: {
-        "@type": "ContactPoint",
-        contactType: "sales",
-        email: "contactus@enrilotechnologies.com",
-        availableLanguage: ["English"],
-      },
-      knowsAbout: [
-        "Custom software development",
-        "Web application development",
-        "Mobile application development",
-        "CRM software",
-        "Education consultancy software",
-        "API integration",
-      ],
-      makesOffer: [
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Custom web and mobile application development",
-            description:
-              "Design and development of custom web applications, Android and iOS mobile apps, dashboards, portals, APIs, and integrations, built around a client's own workflow.",
-          },
-        },
-      ],
-      brand: {
-        "@type": "SoftwareApplication",
-        name: "AcadTracker",
-        applicationCategory: "BusinessApplication",
-        operatingSystem: "Web",
-        url: "https://www.acadtracker.com",
-        description:
-          "CRM platform for study abroad and domestic college-placement consultancies to manage leads, students, applications, employees, payments, and documents.",
-        sameAs: ["https://www.linkedin.com/showcase/acad-tracker"],
-        audience: {
-          "@type": "Audience",
-          audienceType:
-            "Study abroad, overseas education, and domestic college-placement consultancies",
-        },
-      },
-    },
-    {
-      "@type": "WebSite",
-      "@id": `${siteUrl}/#website`,
-      url: siteUrl,
-      name: "Enrilo Technologies",
-      description:
-        "Software products and custom web and mobile application development.",
-      publisher: { "@id": `${siteUrl}/#organization` },
-      inLanguage: "en",
-    },
-  ],
-};
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(organizationJsonLd),
-          }}
-        />
+        <JsonLd data={siteGraph()} />
       </head>
       <body>
         <Header />

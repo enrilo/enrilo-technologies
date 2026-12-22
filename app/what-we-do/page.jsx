@@ -2,11 +2,15 @@ import Link from "next/link";
 import TrackedLink from "@/components/TrackedLink";
 import Eyebrow from "@/components/Eyebrow";
 import { pageMetadata } from "@/lib/site";
+import JsonLd from "@/components/JsonLd";
+import { pageGraph } from "@/lib/structuredData";
 
 export const metadata = pageMetadata("/what-we-do");
 
 export default function WhatWeDoPage() {
   return (
+    <>
+      <JsonLd data={pageGraph("/what-we-do")} />
     <section className="bg-paper2" id="services">
       <div className="mx-auto max-w-shell px-5 py-20 sm:px-8 sm:py-24">
         <div className="mb-14 flex flex-col gap-4">
@@ -117,5 +121,6 @@ export default function WhatWeDoPage() {
         </div>
       </div>
     </section>
+    </>
   );
 }

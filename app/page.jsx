@@ -3,6 +3,8 @@ import HeroSchematic from "@/components/HeroSchematic";
 import TrackedLink from "@/components/TrackedLink";
 import Eyebrow from "@/components/Eyebrow";
 import { pageMetadata } from "@/lib/site";
+import JsonLd from "@/components/JsonLd";
+import { pageGraph } from "@/lib/structuredData";
 
 export const metadata = pageMetadata("/");
 
@@ -28,6 +30,7 @@ const listClass = "m-0 mt-2 grid max-w-[68ch] list-disc grid-cols-1 gap-x-8 gap-
 export default function Home() {
   return (
     <>
+      <JsonLd data={pageGraph("/")} />
       {/* HERO */}
       <section className="relative overflow-hidden bg-ink text-paper">
         <div aria-hidden="true" className="absolute inset-0 bg-blueprint-grid bg-grid opacity-50"

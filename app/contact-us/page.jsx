@@ -1,11 +1,15 @@
 import ContactForm from "@/components/ContactForm";
 import Eyebrow from "@/components/Eyebrow";
 import { pageMetadata } from "@/lib/site";
+import JsonLd from "@/components/JsonLd";
+import { ORG_ID, pageGraph } from "@/lib/structuredData";
 
 export const metadata = pageMetadata("/contact-us");
 
 export default function ContactUsPage() {
   return (
+    <>
+      <JsonLd data={pageGraph("/contact-us", { type: "ContactPage", extra: { mainEntity: { "@id": ORG_ID } } })} />
     <section className="bg-paper" id="contact">
       <div className="mx-auto max-w-shell px-5 py-20 sm:px-8 sm:py-24">
         <div className="mb-14 flex flex-col gap-4">
@@ -65,5 +69,6 @@ export default function ContactUsPage() {
         </div>
       </div>
     </section>
+    </>
   );
 }
