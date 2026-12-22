@@ -5,11 +5,11 @@ import Link from "next/link";
 import { trackEvent } from "@/lib/analytics";
 
 const links = [
-  { href: "/#about", label: "About Us" },
-  { href: "/#services", label: "What We Do" },
-  { href: "/#process", label: "How We Work" },
-  { href: "/#product", label: "Our Product" },
-  { href: "/#contact", label: "Contact Us", event: "contact_click" },
+  { href: "/about-us", label: "About Us" },
+  { href: "/what-we-do", label: "What We Do" },
+  { href: "/how-we-work", label: "How We Work" },
+  { href: "/product", label: "Our Product" },
+  { href: "/contact-us", label: "Contact Us", event: "contact_click" },
 ];
 
 export default function Header() {
@@ -26,9 +26,9 @@ export default function Header() {
         <ul className="hidden items-center gap-1 list-none m-0 p-0 md:flex">
           {links.map((l) => (
             <li key={l.href}>
-              <a href={l.href} onClick={l.event ? () => trackEvent(l.event, { location: "header" }) : undefined} className="rounded-full px-4 py-2 text-[1.08rem] text-slate no-underline transition-colors hover:bg-ink/5 hover:text-ink">
+              <Link href={l.href} onClick={l.event ? () => trackEvent(l.event, { location: "header" }) : undefined} className="rounded-full px-4 py-2 text-[1.08rem] text-slate no-underline transition-colors hover:bg-ink/5 hover:text-ink">
                 {l.label}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>
@@ -58,9 +58,9 @@ export default function Header() {
           <ul className="m-0 flex list-none flex-col gap-1 rounded-2xl border border-ink/10 bg-paper p-2 shadow-lg shadow-ink/5">
             {links.map((l) => (
               <li key={l.href}>
-                <a href={l.href} onClick={() => { setOpen(false); if (l.event) trackEvent(l.event, { location: "header_mobile" }); }} className="block rounded-xl px-4 py-3.5 text-[1.12rem] text-slate no-underline hover:bg-paper2 hover:text-ink">
+                <Link href={l.href} onClick={() => { setOpen(false); if (l.event) trackEvent(l.event, { location: "header_mobile" }); }} className="block rounded-xl px-4 py-3.5 text-[1.12rem] text-slate no-underline hover:bg-paper2 hover:text-ink">
                   {l.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
