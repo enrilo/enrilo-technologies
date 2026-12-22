@@ -1,10 +1,38 @@
 import ContactForm from "@/components/ContactForm";
 import Eyebrow from "@/components/Eyebrow";
-import { pageMetadata } from "@/lib/site";
+import { ACADTRACKER, SITE, pageMetadata } from "@/lib/site";
 import JsonLd from "@/components/JsonLd";
 import { ORG_ID, pageGraph } from "@/lib/structuredData";
 
 export const metadata = pageMetadata("/contact-us");
+
+const groupTitle = "text-[0.85rem] font-semibold uppercase tracking-wider text-slatesoft";
+const linkClass = "text-brassdark underline underline-offset-2 hover:text-ink";
+
+function Icon({ children }) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className="h-[18px] w-[18px] fill-none stroke-current" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      {children}
+    </svg>
+  );
+}
+const MailIcon = () => <Icon><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></Icon>;
+const PhoneIcon = () => <Icon><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" /></Icon>;
+const ClockIcon = () => <Icon><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></Icon>;
+const PinIcon = () => <Icon><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z" /><circle cx="12" cy="10" r="2.5" /></Icon>;
+
+/** One contact detail: a small brass icon, a grey label, and the value. */
+function DetailRow({ icon, label, children }) {
+  return (
+    <li className="flex items-start gap-3">
+      <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brass/15 text-brassdark">{icon}</span>
+      <span className="min-w-0">
+        <span className="block text-[0.88rem] text-slatesoft">{label}</span>
+        <span className="block break-words text-[1.04rem] text-ink">{children}</span>
+      </span>
+    </li>
+  );
+}
 
 export default function ContactUsPage() {
   return (
@@ -22,50 +50,46 @@ export default function ContactUsPage() {
           <div className="rounded-3xl border border-ink/10 bg-white p-6 shadow-sm sm:p-8">
             <ContactForm />
           </div>
-          <div className="rounded-3xl bg-paper2 p-6 sm:p-8">
-            <h2 className="font-serif font-semibold text-[1.13rem] text-ink">Direct</h2>
-            <p className="mb-1.5 text-[1.09rem] text-slate">
-              contactus@enrilotechnologies.com
+          <aside className="rounded-3xl bg-paper2 p-6 sm:p-8">
+            <h2 className={groupTitle}>Get in touch</h2>
+            <ul className="m-0 mt-4 flex list-none flex-col gap-4 p-0">
+              <DetailRow icon={<MailIcon />} label="Email">
+                <a href={`mailto:${SITE.email}`} className={linkClass}>{SITE.email}</a>
+              </DetailRow>
+              <DetailRow icon={<PhoneIcon />} label="Call or WhatsApp">
+                <a href={`tel:${SITE.phone.replace(/\s/g, "")}`} className={linkClass}>{SITE.phone}</a>
+              </DetailRow>
+              <DetailRow icon={<ClockIcon />} label="Hours">{SITE.hours.label}</DetailRow>
+              <DetailRow icon={<PinIcon />} label="Based Out Of">Vadodara, Gujarat, India</DetailRow>
+            </ul>
+
+            <div className="my-6 h-px bg-ink/10" />
+
+            <h2 className={groupTitle}>LinkedIn</h2>
+            <ul className="m-0 mt-3 flex list-none flex-col gap-2 p-0 text-[1.04rem]">
+              <li>
+                <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer" className={linkClass}>{SITE.name}</a>
+              </li>
+              {SITE.founders.map((f) => (
+                <li key={f.name}>
+                  <a href={f.linkedin} target="_blank" rel="noopener noreferrer" className={linkClass}>{f.name}</a>
+                  <span className="text-slatesoft">, {f.jobTitle}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="my-6 h-px bg-ink/10" />
+
+            <h2 className={groupTitle}>Our product</h2>
+            <p className="mt-3 text-[1.04rem] text-ink2">
+              <span className="font-serif font-semibold text-ink">{ACADTRACKER.name}</span>
+              <span className="text-slatesoft">, a CRM for education consultancies</span>
             </p>
-            <p className="mb-1.5 text-[1.09rem] text-slate">
-              <a href="https://www.linkedin.com/in/aunsh-patel/" target="_blank" rel="noopener noreferrer" className="text-brassdark underline underline-offset-2">
-                Aunsh Patel on LinkedIn
-              </a>
+            <p className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-[1.04rem]">
+              <a href={ACADTRACKER.url} target="_blank" rel="noopener noreferrer" className={linkClass}>acadtracker.com</a>
+              <a href={ACADTRACKER.linkedin} target="_blank" rel="noopener noreferrer" className={linkClass}>LinkedIn</a>
             </p>
-            <p className="mb-1.5 text-[1.09rem] text-slate">
-              <a href="https://www.linkedin.com/in/shoaib98/" target="_blank" rel="noopener noreferrer" className="text-brassdark underline underline-offset-2">
-                Shoaib Shaikh on LinkedIn
-              </a>
-            </p>
-            <p className="mb-7 text-[1.09rem] text-slate">
-              Mon to Sat, 10 AM to 6 PM IST
-            </p>
-            <h2 className="font-serif font-semibold text-[1.13rem] text-ink">
-              Based in
-            </h2>
-            <p className="mb-7 text-[1.09rem] text-slate">India</p>
-            <h2 className="font-serif font-semibold text-[1.13rem] text-ink">
-              Enrilo Technologies
-            </h2>
-            <p className="mb-7 text-[1.09rem] text-slate">
-              <a href="https://www.linkedin.com/company/enrilo-technologies" target="_blank" rel="noopener noreferrer" className="text-brassdark underline underline-offset-2">
-                LinkedIn Page
-              </a>
-            </p>
-            <h2 className="font-serif font-semibold text-[1.13rem] text-ink">
-              AcadTracker, our product
-            </h2>
-            <p className="mb-1.5 text-[1.09rem] text-slate">
-              <a href="https://www.acadtracker.com" target="_blank" rel="noopener noreferrer" className="text-brassdark underline underline-offset-2">
-                acadtracker.com
-              </a>
-            </p>
-            <p className="mb-1.5 text-[1.09rem] text-slate">
-              <a href="https://www.linkedin.com/showcase/acad-tracker" target="_blank" rel="noopener noreferrer" className="text-brassdark underline underline-offset-2">
-                LinkedIn Page
-              </a>
-            </p>
-          </div>
+          </aside>
         </div>
       </div>
     </section>
