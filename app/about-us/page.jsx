@@ -30,17 +30,19 @@ const TEAM = [
   {
     name: "Aunsh Patel",
     role: "Co-Founder & CEO",
-    bio: "7+ years of experience in custom software development. Co-founded Enrilo Technologies in 2026.",
-    badges: ["Web & Mobile Apps", "Technology & Innovation"],
+    bio: "Aunsh co-founded Enrilo Technologies in 2026 and, as CEO, guides what the company builds, who it builds for and how it grows, backed by 7+ years of building custom software. As a full stack developer, Aunsh brings experience across both web and mobile applications.",
     // A static image import. Without one, the card shows the person's initials.
     photo: aunshPhoto,
     linkedin: "https://www.linkedin.com/in/aunsh-patel/",
   },
-  // {
-  //   name: "Shoaib Shaikh",
-  //   role: "Co-Founder",
-  //   linkedin: "https://www.linkedin.com/in/shoaib98/",
-  // },
+  {
+    name: "Shoaib Shaikh",
+    role: "Co-Founder & CTO",
+    bio: "Shoaib co-founded Enrilo Technologies in 2026 and, as CTO, leads how the company designs and builds its software. A full stack developer with 7+ years of experience, he brings deep backend expertise, from REST APIs and microservices to PostgreSQL.",
+    // Photo to come: until then the card shows his initials.
+    photo: null,
+    linkedin: "https://www.linkedin.com/in/shoaib98/",
+  },
 ];
 
 function LinkedInIcon() {
@@ -55,7 +57,7 @@ function LinkedInIcon() {
 function FounderCard({ person }) {
   const initials = person.name.split(" ").map((w) => w[0]).join("");
   return (
-    <article className="flex max-w-[720px] flex-col-reverse gap-5 rounded-2xl border border-ink/10 bg-white p-6 shadow-sm sm:min-h-[260px] sm:flex-row sm:items-start sm:justify-between sm:p-7">
+    <article className="flex w-full max-w-[720px] flex-col-reverse gap-5 rounded-2xl border border-ink/10 bg-white p-6 shadow-sm sm:min-h-[260px] sm:flex-row sm:items-start sm:justify-between sm:p-7 lg:max-w-none">
       <div className="min-w-0 flex-1">
         <h3 className="font-serif font-semibold text-[1.45rem] leading-tight text-ink">{person.name}</h3>
         <p className="mt-1 font-serif text-[1.1rem] text-brassdark">{person.role}</p>
@@ -65,16 +67,11 @@ function FounderCard({ person }) {
           <span aria-hidden="true">↗</span>
           <span className="sr-only">(opens in a new tab)</span>
         </a>
-        <div className="my-4 h-px w-full bg-ink/10" />
-        <p className="text-[1.06rem] text-ink2">{person.bio}</p>
-        {person.badges?.length > 0 && (
-          <ul className="m-0 mt-4 flex list-none flex-wrap gap-2 p-0">
-            {person.badges.map((badge, i) => (
-              <li key={badge} className={`rounded-full px-3.5 py-1.5 text-[0.92rem] font-medium text-ink ${i % 2 === 0 ? "bg-[#E3EDFB]" : "bg-brass/15"}`}>
-                {badge}
-              </li>
-            ))}
-          </ul>
+        {person.bio && (
+          <>
+            <div className="my-4 h-px w-full bg-ink/10" />
+            <p className="text-[1.06rem] text-ink2">{person.bio}</p>
+          </>
         )}
       </div>
       {person.photo ? (
@@ -171,9 +168,9 @@ export default function AboutUsPage() {
       <section className="bg-paper2">
         <div className="mx-auto max-w-shell px-5 py-16 sm:px-8 sm:py-[72px]">
           <h2 className={h2Class}>Who we are</h2>
-          <ul className="m-0 mt-8 flex list-none flex-col gap-5 p-0">
+          <ul className="m-0 mt-8 grid list-none grid-cols-1 gap-5 p-0 lg:grid-cols-2">
             {TEAM.map((person) => (
-              <li key={person.name}>
+              <li key={person.name} className="flex">
                 <FounderCard person={person} />
               </li>
             ))}

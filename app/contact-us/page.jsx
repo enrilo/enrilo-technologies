@@ -28,11 +28,11 @@ export default function ContactUsPage() {
                 Aunsh Patel on LinkedIn
               </a>
             </p>
-            {/* <p className="mb-1.5 text-[1.09rem] text-slate">
+            <p className="mb-1.5 text-[1.09rem] text-slate">
               <a href="https://www.linkedin.com/in/shoaib98/" target="_blank" rel="noopener noreferrer" className="text-brassdark underline underline-offset-2">
                 Shoaib Shaikh on LinkedIn
               </a>
-            </p> */}
+            </p>
             <p className="mb-7 text-[1.09rem] text-slate">
               Mon to Sat, 10 AM to 6 PM IST
             </p>

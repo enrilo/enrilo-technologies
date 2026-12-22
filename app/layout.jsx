@@ -86,13 +86,15 @@ const organizationJsonLd = {
         {
           "@type": "Person",
           name: "Aunsh Patel",
+          jobTitle: "Co-Founder & CEO",
           sameAs: ["https://www.linkedin.com/in/aunsh-patel/"],
         },
-        /* {
+        {
           "@type": "Person",
           name: "Shoaib Shaikh",
+          jobTitle: "Co-Founder & CTO",
           sameAs: ["https://www.linkedin.com/in/shoaib98/"],
-        }, */
+        },
       ],
       description: "Enrilo Technologies is a software company building its own products and custom web and mobile applications.",
       areaServed: [
