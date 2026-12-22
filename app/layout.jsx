@@ -4,8 +4,9 @@ import GaLoader from "@/components/GaLoader";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import { SITE } from "@/lib/site";
 
-const siteUrl = "https://www.enrilotechnologies.com";
+const siteUrl = SITE.url;
 
 export const viewport = {
   width: "device-width",
@@ -16,12 +17,11 @@ export const viewport = {
 export const metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default:
-      "Enrilo Technologies | Software products and custom web & mobile apps",
+    default: "Enrilo Technologies | Custom Web & Mobile Apps, AcadTracker",
     template: "%s | Enrilo Technologies",
   },
   description:
-    "Enrilo Technologies is a software company building its own products and custom web and mobile applications. Our product AcadTracker is a CRM for study abroad and domestic college-placement consultancies.",
+    "Enrilo Technologies is a software company in Vadodara, India, building custom web and mobile apps and AcadTracker, a CRM for education consultancies.",
   keywords: [
     "Enrilo Technologies",
     "AcadTracker",
@@ -41,18 +41,12 @@ export const metadata = {
   authors: [{ name: "Enrilo Technologies" }],
   creator: "Enrilo Technologies",
   publisher: "Enrilo Technologies",
-  alternates: {
-    canonical: "/",
-  },
+  // No site-wide canonical or og:url: each page sets its own through
+  // pageMetadata() in lib/site.js, and the 404 page gets none.
   openGraph: {
     type: "website",
-    url: siteUrl,
-    siteName: "Enrilo Technologies",
-    title:
-      "Enrilo Technologies | Software products and custom web & mobile apps",
-    description:
-      "A software company building its own products and custom web and mobile applications, including AcadTracker, a CRM for education consultancies.",
-    locale: "en_US",
+    siteName: SITE.name,
+    locale: SITE.locale,
   },
   robots: {
     index: true,
@@ -139,7 +133,7 @@ const organizationJsonLd = {
         name: "AcadTracker",
         applicationCategory: "BusinessApplication",
         operatingSystem: "Web",
-        url: "https://acadtracker.com",
+        url: "https://www.acadtracker.com",
         description:
           "CRM platform for study abroad and domestic college-placement consultancies to manage leads, students, applications, employees, payments, and documents.",
         sameAs: ["https://www.linkedin.com/showcase/acad-tracker"],

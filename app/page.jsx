@@ -3,20 +3,15 @@ import HeroSchematic from "@/components/HeroSchematic";
 import ContactForm from "@/components/ContactForm";
 import BookWalkthroughButton from "@/components/BookWalkthroughButton";
 import TrackedLink from "@/components/TrackedLink";
+import { pageMetadata } from "@/lib/site";
 import acadtrackerLogo from "./assets/images/acadtracker/with-tagline/acadtrack-with-tagline-1920x1080.png";
 import edmissionLogo from "./assets/images/clients/edmission-consulting-logo.png";
 
-export const metadata = {
-  title: "Enrilo Technologies | Software products and custom web & mobile app development",
-  description: "Enrilo Technologies is an India-based software company building its own products and custom web and mobile applications. Our product AcadTracker is a CRM for study abroad and domestic college-placement consultancies.",
-  alternates: { canonical: "/" },
-  openGraph: {
-    title: "Enrilo Technologies | Software products and custom web & mobile app development",
-    description: "India-based software company building its own products and custom web and mobile applications, including AcadTracker, a CRM for education consultancies.",
-    url: "/",
-    type: "website",
-  },
-};
+export const metadata = pageMetadata({
+  absoluteTitle: "Enrilo Technologies | Custom Web & Mobile Apps, AcadTracker",
+  description: "Enrilo Technologies is a software company in Vadodara, India, building custom web and mobile apps and AcadTracker, a CRM for education consultancies.",
+  path: "/",
+});
 
 function Eyebrow({ children }) {
   return (
@@ -43,6 +38,12 @@ export default function Home() {
             <h1 className="max-w-[16ch] text-[clamp(2.3rem,4.6vw,3.6rem)]">
               Software built with the same care a craftsperson gives a tool.
             </h1>
+            <p className="mt-5 max-w-[52ch] text-[1.22rem] font-medium text-paper">
+              Enrilo Technologies is a software company based in Vadodara,
+              India, that builds custom web and mobile applications and its
+              own product, AcadTracker, a CRM for study abroad and
+              college-placement consultancies.
+            </p>
             <span className="mt-5 inline-flex w-fit font-semibold items-center rounded-full border border-paper/20 bg-paper/5 px-4 py-1.5 text-[1.1rem] tracking-wide text-paper">
               Based in India, building for the world
             </span>
@@ -347,7 +348,7 @@ export default function Home() {
           </div>
           <div>
             <div className="mx-auto max-w-2xl overflow-hidden rounded-3xl border border-ink/10 bg-white shadow-xl shadow-ink/10">
-                <a href="https://acadtracker.com" target="_blank" rel="noopener noreferrer" className="block bg-ink">
+                <a href="https://www.acadtracker.com" target="_blank" rel="noopener noreferrer" className="block bg-ink">
                   <Image src={acadtrackerLogo} alt="AcadTracker: empowering consultancies, simplifying admissions" priority={false} sizes="(max-width: 768px) 100vw, 700px" className="h-auto w-full object-contain" />
                 </a>
 
@@ -374,7 +375,7 @@ export default function Home() {
                 </p>
                 <p className="mb-7 text-[1.12rem] text-slate">
                   Learn more at{" "}
-                  <a href="https://acadtracker.com" target="_blank" rel="noopener noreferrer" className="font-medium text-brassdark underline underline-offset-2">
+                  <a href="https://www.acadtracker.com" target="_blank" rel="noopener noreferrer" className="font-medium text-brassdark underline underline-offset-2">
                     acadtracker.com
                   </a>{" "}
                   or follow AcadTracker on{" "}
@@ -385,9 +386,9 @@ export default function Home() {
                 </p>
                 <div className="grid grid-cols-1 gap-7 sm:grid-cols-2">
                   <div className="rounded-2xl bg-paper2 p-5">
-                    <h4 className="mb-2.5 text-[1.08rem] font-semibold font-sans text-slatesoft">
+                    <h3 className="mb-2.5 text-[1.08rem] font-semibold font-sans text-slatesoft">
                       What it handles
-                    </h4>
+                    </h3>
                     <ul className="m-0 list-disc space-y-2 pl-5 text-[1.09rem] text-ink2">
                       <li>Lead and applicant tracking, end to end</li>
                       <li>Student records and document management</li>
@@ -397,9 +398,9 @@ export default function Home() {
                     </ul>
                   </div>
                   <div className="rounded-2xl bg-paper2 p-5">
-                    <h4 className="mb-2.5 text-[1.08rem] font-semibold font-sans text-slatesoft">
+                    <h3 className="mb-2.5 text-[1.08rem] font-semibold font-sans text-slatesoft">
                       Built for
-                    </h4>
+                    </h3>
                     <ul className="m-0 list-disc space-y-2 pl-5 text-[1.09rem] text-ink2">
                       <li>Study abroad and overseas education agencies</li>
                       <li>Domestic & international college-placement consultancies</li>
@@ -448,7 +449,7 @@ export default function Home() {
               <ContactForm />
             </div>
             <div className="rounded-3xl bg-paper2 p-6 sm:p-8">
-              <h4 className="font-serif font-semibold text-[1.13rem] text-ink">Direct</h4>
+              <h3 className="font-serif font-semibold text-[1.13rem] text-ink">Direct</h3>
               <p className="mb-1.5 text-[1.09rem] text-slate">
                 contactus@enrilotechnologies.com
               </p>
@@ -463,27 +464,25 @@ export default function Home() {
                 </a>
               </p> */}
               <p className="mb-7 text-[1.09rem] text-slate">
-                Mon to Fri, 10 AM to 6 PM IST
-                <br />
-                Sat, 10 AM to 4 PM IST
+                Mon to Sat, 10 AM to 6 PM IST
               </p>
-              <h4 className="font-serif font-semibold text-[1.13rem] text-ink">
+              <h3 className="font-serif font-semibold text-[1.13rem] text-ink">
                 Based in
-              </h4>
+              </h3>
               <p className="mb-7 text-[1.09rem] text-slate">India</p>
-              <h4 className="font-serif font-semibold text-[1.13rem] text-ink">
+              <h3 className="font-serif font-semibold text-[1.13rem] text-ink">
                 Enrilo Technologies
-              </h4>
+              </h3>
               <p className="mb-7 text-[1.09rem] text-slate">
                 <a href="https://www.linkedin.com/company/enrilo-technologies" target="_blank" rel="noopener noreferrer" className="text-brassdark underline underline-offset-2">
                   LinkedIn Page
                 </a>
               </p>
-              <h4 className="font-serif font-semibold text-[1.13rem] text-ink">
+              <h3 className="font-serif font-semibold text-[1.13rem] text-ink">
                 AcadTracker, our product
-              </h4>
+              </h3>
               <p className="mb-1.5 text-[1.09rem] text-slate">
-                <a href="https://acadtracker.com" target="_blank" rel="noopener noreferrer" className="text-brassdark underline underline-offset-2">
+                <a href="https://www.acadtracker.com" target="_blank" rel="noopener noreferrer" className="text-brassdark underline underline-offset-2">
                   acadtracker.com
                 </a>
               </p>

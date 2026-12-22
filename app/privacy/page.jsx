@@ -1,9 +1,11 @@
-export const metadata = {
+import { pageMetadata } from "@/lib/site";
+
+export const metadata = pageMetadata({
   title: "Privacy Policy",
   description:
     "How Enrilo Technologies collects, uses, and protects data through the enrilotechnologies.com website.",
-  alternates: { canonical: "/privacy" },
-};
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   return (

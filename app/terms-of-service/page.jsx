@@ -1,10 +1,13 @@
 import TermsContent, { TERMS_EFFECTIVE_FROM, TERMS_LAST_UPDATED } from "@/components/legal/TermsContent";
 
-export const metadata = {
+import { pageMetadata } from "@/lib/site";
+
+export const metadata = pageMetadata({
   title: "Terms of Service",
-  description: "Terms governing the use of the enrilotechnologies.com website.",
-  alternates: { canonical: "/terms-of-service" },
-};
+  description:
+    "The terms for using the enrilotechnologies.com website, enquiries and walkthrough bookings, our custom software services, and AcadTracker.",
+  path: "/terms-of-service",
+});
 
 export default function TermsOfServicePage() {
   return (
