@@ -10,6 +10,7 @@ const links = [
   { href: "/how-we-work", label: "How We Work" },
   { href: "/product", label: "Our Product" },
   { href: "/contact-us", label: "Contact Us", event: "contact_click" },
+  { href: "/faq", label: "FAQ" },
 ];
 
 export default function Header() {
