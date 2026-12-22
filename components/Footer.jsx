@@ -8,7 +8,7 @@ export default function Footer() {
   return (
     <footer className="bg-ink text-paper">
       <div className="mx-auto flex max-w-shell flex-col flex-wrap items-center justify-between gap-5 px-5 py-10 text-[0.98rem] sm:flex-row sm:px-8 sm:py-9">
-        <div className="flex items-center gap-3 opacity-75">
+        <div className="flex items-center gap-3 text-center opacity-75 sm:text-left">
           <Image src="/enrilo-icon-transparent.svg" alt="Enrilo Technologies" width={24} height={24} className="h-6 w-6 object-contain" />
           <span>
             {/* © {new Date().getFullYear()} Enrilo Technologies LLP. All rights

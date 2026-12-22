@@ -51,7 +51,7 @@ export default function Home() {
               own product, AcadTracker, a CRM for study abroad and
               college-placement consultancies.
             </p>
-            <span className="mt-5 inline-flex w-fit font-semibold items-center rounded-full border border-paper/20 bg-paper/5 px-4 py-1.5 text-[1.1rem] tracking-wide text-paper">
+            <span className="mt-5 inline-flex w-fit font-semibold items-center rounded-full border border-paper/20 bg-paper/5 px-3.5 py-1.5 text-[0.95rem] tracking-wide text-paper sm:px-4 sm:text-[1.1rem]">
               Based in India, building for the world
             </span>
             <p className="mt-5 max-w-[48ch] text-[1.18rem] text-paper/80">
@@ -84,7 +84,7 @@ export default function Home() {
                   Two sides of one team
                 </dd>
               </div>
-              <div className="rounded-2xl border border-paper/10 bg-paper/5 px-4 py-3.5">
+              <div className="col-span-2 rounded-2xl border border-paper/10 bg-paper/5 px-4 py-3.5 sm:col-span-1">
                 <dt className="font-serif font-semibold text-[1.22rem] text-paper">
                   Web &amp; mobile
                 </dt>
@@ -94,7 +94,9 @@ export default function Home() {
               </div>
             </dl>
           </div>
-          <HeroSchematic />
+          <div className="mx-auto w-full max-w-[260px] md:max-w-none">
+            <HeroSchematic />
+          </div>
         </div>
       </section>
 

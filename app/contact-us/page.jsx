@@ -54,7 +54,7 @@ export default function ContactUsPage() {
             <h2 className={groupTitle}>Get in touch</h2>
             <ul className="m-0 mt-4 flex list-none flex-col gap-4 p-0">
               <DetailRow icon={<MailIcon />} label="Email">
-                <a href={`mailto:${SITE.email}`} className={linkClass}>{SITE.email}</a>
+                <a href={`mailto:${SITE.email}`} className={linkClass}>{SITE.email.split("@")[0]}@<wbr />{SITE.email.split("@")[1]}</a>
               </DetailRow>
               <DetailRow icon={<PhoneIcon />} label="Call or WhatsApp">
                 <a href={`tel:${SITE.phone.replace(/\s/g, "")}`} className={linkClass}>{SITE.phone}</a>
