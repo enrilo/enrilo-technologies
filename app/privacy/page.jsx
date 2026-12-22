@@ -1,11 +1,7 @@
 import { pageMetadata } from "@/lib/site";
+import { formatDisplayDate, pageDate } from "@/lib/pageDates";
 
-export const metadata = pageMetadata({
-  title: "Privacy Policy",
-  description:
-    "How Enrilo Technologies collects, uses, and protects data through the enrilotechnologies.com website.",
-  path: "/privacy",
-});
+export const metadata = pageMetadata("/privacy");
 
 export default function PrivacyPage() {
   return (
@@ -14,7 +10,7 @@ export default function PrivacyPage() {
       <p className="mb-10 text-md font-semibold text-slate">
         Effective From: 8 September, 2026.
         <br />
-        Last Updated On: 8 September, 2026.
+        Last Updated On: {formatDisplayDate(pageDate("/privacy"))}.
       </p>
 
       <div className="rounded-3xl border border-ink/10 bg-white p-6 shadow-sm sm:p-10">

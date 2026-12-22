@@ -1,4 +1,4 @@
-const siteUrl = "https://www.enrilotechnologies.com";
+import { SITE } from "@/lib/site";
 
 export default function robots() {
   return {
@@ -6,6 +6,6 @@ export default function robots() {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: `${siteUrl}/sitemap.xml`,
+    sitemap: `${SITE.url}/sitemap.xml`,
   };
 }

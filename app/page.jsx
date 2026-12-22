@@ -4,11 +4,7 @@ import TrackedLink from "@/components/TrackedLink";
 import Eyebrow from "@/components/Eyebrow";
 import { pageMetadata } from "@/lib/site";
 
-export const metadata = pageMetadata({
-  absoluteTitle: "Enrilo Technologies | Custom Web & Mobile Apps, AcadTracker",
-  description: "Enrilo Technologies is a software company in Vadodara, India, building custom web and mobile apps and AcadTracker, a CRM for education consultancies.",
-  path: "/",
-});
+export const metadata = pageMetadata("/");
 
 const linkClass = "mt-6 inline-flex w-fit items-center gap-2 text-[1.12rem] font-medium text-brassdark no-underline hover:underline";
 

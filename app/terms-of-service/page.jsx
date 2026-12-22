@@ -1,13 +1,9 @@
-import TermsContent, { TERMS_EFFECTIVE_FROM, TERMS_LAST_UPDATED } from "@/components/legal/TermsContent";
+import TermsContent, { TERMS_EFFECTIVE_FROM } from "@/components/legal/TermsContent";
 
 import { pageMetadata } from "@/lib/site";
+import { formatDisplayDate, pageDate } from "@/lib/pageDates";
 
-export const metadata = pageMetadata({
-  title: "Terms of Service",
-  description:
-    "The terms for using the enrilotechnologies.com website, enquiries and walkthrough bookings, our custom software services, and AcadTracker.",
-  path: "/terms-of-service",
-});
+export const metadata = pageMetadata("/terms-of-service");
 
 export default function TermsOfServicePage() {
   return (
@@ -16,7 +12,7 @@ export default function TermsOfServicePage() {
       <p className="mb-10 text-md font-semibold text-slate">
         Effective From: {TERMS_EFFECTIVE_FROM}.
         <br />
-        Last Updated On: {TERMS_LAST_UPDATED}.
+        Last Updated On: {formatDisplayDate(pageDate("/terms-of-service"))}.
       </p>
 
       <div className="rounded-3xl border border-ink/10 bg-white p-6 shadow-sm sm:p-10">

@@ -5,12 +5,7 @@ import edmissionLogo from "../assets/images/clients/edmission-consulting-logo.pn
 import Eyebrow from "@/components/Eyebrow";
 import { pageMetadata } from "@/lib/site";
 
-export const metadata = pageMetadata({
-  title: "AcadTracker: Our CRM Product",
-  description:
-    "AcadTracker by Enrilo Technologies is a CRM for study abroad and college-placement consultancies: leads, applications, documents, payments and branches.",
-  path: "/product",
-});
+export const metadata = pageMetadata("/product");
 
 export default function ProductPage() {
   return (

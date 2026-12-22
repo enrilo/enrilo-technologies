@@ -3,12 +3,7 @@ import TrackedLink from "@/components/TrackedLink";
 import Eyebrow from "@/components/Eyebrow";
 import { pageMetadata } from "@/lib/site";
 
-export const metadata = pageMetadata({
-  title: "Web & Mobile App Development",
-  description:
-    "Custom web apps, Android and iOS apps, our own software products, and long-term support, built by Enrilo Technologies in Next.js, MERN and PostgreSQL.",
-  path: "/what-we-do",
-});
+export const metadata = pageMetadata("/what-we-do");
 
 export default function WhatWeDoPage() {
   return (

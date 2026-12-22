@@ -3,7 +3,6 @@ import Link from "next/link";
 // The enrilotechnologies.com website terms, shown on /terms-of-service.
 
 export const TERMS_EFFECTIVE_FROM = "8 September, 2026";
-export const TERMS_LAST_UPDATED = "3 December, 2026";
 
 const EMAIL = "contactus@enrilotechnologies.com";
 

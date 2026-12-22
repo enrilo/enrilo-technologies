@@ -2,12 +2,7 @@ import ContactForm from "@/components/ContactForm";
 import Eyebrow from "@/components/Eyebrow";
 import { pageMetadata } from "@/lib/site";
 
-export const metadata = pageMetadata({
-  title: "Contact Us",
-  description:
-    "Contact Enrilo Technologies about AcadTracker or a custom web or mobile app. Send us a message or email us, Mon to Sat, 10 AM to 6 PM IST.",
-  path: "/contact-us",
-});
+export const metadata = pageMetadata("/contact-us");
 
 export default function ContactUsPage() {
   return (

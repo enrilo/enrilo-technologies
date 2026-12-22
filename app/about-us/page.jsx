@@ -3,12 +3,7 @@ import TrackedLink from "@/components/TrackedLink";
 import { pageMetadata } from "@/lib/site";
 import aunshPhoto from "../assets/images/team/aunsh-patel.jpg";
 
-export const metadata = pageMetadata({
-  title: "About Us",
-  description:
-    "A small, self-funded software team in India. How Enrilo Technologies started with AcadTracker, what we value, and why we build software around your work.",
-  path: "/about-us",
-});
+export const metadata = pageMetadata("/about-us");
 
 const AT_A_GLANCE = [
   { label: "Founded", value: "2026" },
@@ -35,8 +30,8 @@ const TEAM = [
   {
     name: "Aunsh Patel",
     role: "Co-Founder & CEO",
-    bio: "7+ years in custom software development. Co-founded Enrilo Technologies in 2026.",
-    badges: ["7+ Years Experience", "Technology & Innovation"],
+    bio: "7+ years of experience in custom software development. Co-founded Enrilo Technologies in 2026.",
+    badges: ["Web & Mobile Apps", "Technology & Innovation"],
     // A static image import. Without one, the card shows the person's initials.
     photo: aunshPhoto,
     linkedin: "https://www.linkedin.com/in/aunsh-patel/",

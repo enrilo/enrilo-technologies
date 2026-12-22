@@ -1,12 +1,7 @@
 import Eyebrow from "@/components/Eyebrow";
 import { pageMetadata } from "@/lib/site";
 
-export const metadata = pageMetadata({
-  title: "How We Work",
-  description:
-    "How Enrilo Technologies runs a project in four steps: understand your work, design the fit, build, migrate and train, then support it for the long run.",
-  path: "/how-we-work",
-});
+export const metadata = pageMetadata("/how-we-work");
 
 export default function HowWeWorkPage() {
   return (

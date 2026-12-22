@@ -1,12 +1,11 @@
-const siteUrl = "https://www.enrilotechnologies.com";
+import { PAGES, absoluteUrl } from "@/lib/site";
+import { pageDate } from "@/lib/pageDates";
 
+// Built from the page list and each page's real last-changed date (never the
+// build time). changeFrequency and priority are left out: Google ignores them.
 export default function sitemap() {
-  const routes = ["", "/about-us", "/what-we-do", "/how-we-work", "/product", "/contact-us", "/privacy", "/terms-of-service"];
-
-  return routes.map((route) => ({
-    url: `${siteUrl}${route}`,
-    lastModified: new Date(),
-    changeFrequency: ["/privacy", "/terms-of-service"].includes(route) ? "yearly" : "monthly",
-    priority: route === "" ? 1 : ["/privacy", "/terms-of-service"].includes(route) ? 0.3 : 0.8,
+  return PAGES.map(({ path }) => ({
+    url: absoluteUrl(path),
+    lastModified: pageDate(path),
   }));
 }
