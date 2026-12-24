@@ -29,6 +29,12 @@ const nextConfig = {
         destination: "https://www.enrilotechnologies.com/:path",
         permanent: true,
       },
+      {
+        // The terms page used to live at /terms; Google still has that URL.
+        source: "/terms",
+        destination: "/terms-of-service",
+        permanent: true,
+      },
     ];
   },
 };
