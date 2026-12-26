@@ -37,14 +37,15 @@ const TEAM = [
     photo: aunshPhoto,
     linkedin: "https://www.linkedin.com/in/aunsh-patel/",
   },
-  {
-    name: "Shoaib Shaikh",
-    role: "Co-Founder & CTO",
-    bio: "Shoaib co-founded Enrilo Technologies in 2026 and, as CTO, leads how the company designs and builds its software. A full stack developer with 7+ years of experience, he brings deep backend expertise, from REST APIs and microservices to PostgreSQL.",
-    // Photo to come: until then the card shows his initials.
-    photo: null,
-    linkedin: "https://www.linkedin.com/in/shoaib98/",
-  },
+  // Hidden for now: uncomment to show Shoaib again.
+  // {
+  //   name: "Shoaib Shaikh",
+  //   role: "Co-Founder & CTO",
+  //   bio: "Shoaib co-founded Enrilo Technologies in 2026 and, as CTO, leads how the company designs and builds its software. A full stack developer with 7+ years of experience, he brings deep backend expertise, from REST APIs and microservices to PostgreSQL.",
+  //   // Photo to come: until then the card shows his initials.
+  //   photo: null,
+  //   linkedin: "https://www.linkedin.com/in/shoaib98/",
+  // },
 ];
 
 function LinkedInIcon() {
