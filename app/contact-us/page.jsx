@@ -1,5 +1,6 @@
 import ContactForm from "@/components/ContactForm";
 import Eyebrow from "@/components/Eyebrow";
+import TrackedLink from "@/components/TrackedLink";
 import { ACADTRACKER, SITE, pageMetadata } from "@/lib/site";
 import JsonLd from "@/components/JsonLd";
 import { ORG_ID, pageGraph } from "@/lib/structuredData";
@@ -54,10 +55,10 @@ export default function ContactUsPage() {
             <h2 className={groupTitle}>Get in touch</h2>
             <ul className="m-0 mt-4 flex list-none flex-col gap-4 p-0">
               <DetailRow icon={<MailIcon />} label="Email">
-                <a href={`mailto:${SITE.email}`} className={linkClass}>{SITE.email.split("@")[0]}@<wbr />{SITE.email.split("@")[1]}</a>
+                <TrackedLink event="email_click" eventParams={{ location: "contact_us" }} href={`mailto:${SITE.email}`} className={linkClass}>{SITE.email.split("@")[0]}@<wbr />{SITE.email.split("@")[1]}</TrackedLink>
               </DetailRow>
               <DetailRow icon={<PhoneIcon />} label="Call or WhatsApp">
-                <a href={`tel:${SITE.phone.replace(/\s/g, "")}`} className={linkClass}>{SITE.phone}</a>
+                <TrackedLink event="phone_click" eventParams={{ location: "contact_us" }} href={`tel:${SITE.phone.replace(/\s/g, "")}`} className={linkClass}>{SITE.phone}</TrackedLink>
               </DetailRow>
               <DetailRow icon={<ClockIcon />} label="Hours">{SITE.hours.label}</DetailRow>
               <DetailRow icon={<PinIcon />} label="Based Out Of">Vadodara, Gujarat, India</DetailRow>
@@ -86,7 +87,7 @@ export default function ContactUsPage() {
               <span className="text-slatesoft">, a CRM for education consultancies</span>
             </p>
             <p className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-[1.04rem]">
-              <a href={ACADTRACKER.url} target="_blank" rel="noopener noreferrer" className={linkClass}>acadtracker.com</a>
+              <TrackedLink event="acadtracker_click" eventParams={{ location: "contact_us" }} href={ACADTRACKER.url} target="_blank" rel="noopener noreferrer" className={linkClass}>acadtracker.com</TrackedLink>
               <a href={ACADTRACKER.linkedin} target="_blank" rel="noopener noreferrer" className={linkClass}>LinkedIn</a>
             </p>
           </aside>

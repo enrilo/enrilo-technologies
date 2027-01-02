@@ -3,6 +3,7 @@ import BookWalkthroughButton from "@/components/BookWalkthroughButton";
 import acadtrackerLogo from "../assets/images/acadtracker/with-tagline/acadtrack-with-tagline-1920x1080.png";
 import edmissionLogo from "../assets/images/clients/edmission-consulting-logo.png";
 import Eyebrow from "@/components/Eyebrow";
+import TrackedLink from "@/components/TrackedLink";
 import { ACADTRACKER, pageMetadata } from "@/lib/site";
 import JsonLd from "@/components/JsonLd";
 import { ORG_ID, pageGraph } from "@/lib/structuredData";
@@ -28,9 +29,9 @@ export default function ProductPage() {
         </div>
         <div>
           <div className="mx-auto max-w-2xl overflow-hidden rounded-3xl border border-ink/10 bg-white shadow-xl shadow-ink/10">
-              <a href="https://www.acadtracker.com" target="_blank" rel="noopener noreferrer" className="block bg-ink">
+              <TrackedLink event="acadtracker_click" eventParams={{ location: "product_image" }} href="https://www.acadtracker.com" target="_blank" rel="noopener noreferrer" className="block bg-ink">
                 <Image src={acadtrackerLogo} alt="AcadTracker: empowering consultancies, simplifying admissions" priority={false} sizes="(max-width: 768px) 100vw, 700px" className="h-auto w-full object-contain" />
-              </a>
+              </TrackedLink>
 
               <div className="p-6 sm:p-10">
               <div className="mb-4 flex flex-wrap items-baseline justify-between gap-3">
@@ -55,9 +56,9 @@ export default function ProductPage() {
               </p>
               <p className="mb-7 text-[1.12rem] text-slate">
                 Learn more at{" "}
-                <a href="https://www.acadtracker.com" target="_blank" rel="noopener noreferrer" className="font-medium text-brassdark underline underline-offset-2">
+                <TrackedLink event="acadtracker_click" eventParams={{ location: "product_link" }} href="https://www.acadtracker.com" target="_blank" rel="noopener noreferrer" className="font-medium text-brassdark underline underline-offset-2">
                   acadtracker.com
-                </a>{" "}
+                </TrackedLink>{" "}
                 or follow AcadTracker on{" "}
                 <a href="https://www.linkedin.com/showcase/acad-tracker" target="_blank" rel="noopener noreferrer" className="font-medium text-brassdark underline underline-offset-2">
                   LinkedIn
